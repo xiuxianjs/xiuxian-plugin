@@ -1,49 +1,62 @@
 {
   "name": "alemonjs-xiuxian",
-  "version": "0.0.143",
+  "version": "0.0.144",
   "description": "凡人修仙文字游戏",
   "author": "ningmengchongshui",
   "type": "module",
   "main": "./lib/index.js",
+  "files": [
+    "lib",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "!lib/desktop.*"
+  ],
   "exports": {
     ".": "./lib/index.js",
     "./package": "./package.json"
   },
+  "scripts": {
+    "dev": "npx lvy app.ts --serverPort 17187",
+    "app": "node index.js",
+    "view": "npx lvy app.ts --jsxp",
+    "dev-fe": "yarn --cwd frontend dev",
+    "test": "lvy build && node --check lib/index.js && node --test test/*.test.mjs",
+    "eslint": "eslint src --fix",
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "check-format": "prettier --check .",
+    "precommit": "lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix --max-warnings=0 --no-warn-ignored"
+    ],
+    "*.{json,md,yml,yaml,css,scss,html}": [
+      "prettier --write"
+    ]
+  },
+  "alemonjs": {
+    "web": {
+      "root": "dist"
+    }
+  },
   "dependencies": {
+    "@alemonjs/db": "^0.0.28",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.13",
-    "jsxp": "^1.2.3",
+    "jsxp": "^1.5.1",
     "koa-bodyparser": "^4.4.1",
+    "lodash": "^4.18.1",
     "lodash-es": "^4.17.21",
     "md5": "^2.3.0",
     "minio": "^8.0.6",
     "node-schedule": "^2.1.1",
     "posthog-node": "^5.7.0",
+    "react": "^19.2.5",
     "sharp": "^0.34.3",
     "svg-captcha": "^1.4.0"
   },
-  "alemonjs": {
-    "web": {
-      "root": "dist"
-    },
-    "desktop": {
-      "logo": "antd.ProjectOutlined",
-      "platform": [],
-      "command": [
-        {
-          "name": "xiuxian",
-          "icon": "antd.ProjectOutlined",
-          "command": "open.xiuxian"
-        }
-      ],
-      "sidebars": [
-        {
-          "name": "xiuxian",
-          "icon": "antd.ProjectOutlined",
-          "command": "open.xiuxian"
-        }
-      ]
-    }
-  },
-  "packageManager": "yarn@1.22.22"
+  "gitHead": "d888e01f22e7c8e467b2487fb77cdebddc2fc3ee"
 }

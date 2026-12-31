@@ -1,0 +1,33 @@
+node_modules/
+__pycache__/
+# Node dependencies
+node_modules
+/data/
+/lib/
+/logs/
+/public
+/build
+/dist
+/assets
+/index.html
+*.log
+.env.*
+alemon*.env
+alemon*.yaml
+*.logs.ts
+yarn.lock
+custom.properties
+mysql-connector-j-9.1.0
+/liquibase
+*.memory-card.json
+.data
+.eslintcache
+/redis-data
+
+# Local development
+.DS_Store
+.env
+.cache/
+coverage/
+
+/.lvy/
