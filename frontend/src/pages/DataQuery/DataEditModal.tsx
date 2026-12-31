@@ -70,7 +70,7 @@ export default function DataEditModal({ visible, onCancel, onSuccess, dataType, 
 
       setFieldConfigs(configs);
       setEditingData([...originalData] as DataItem[]);
-  setBatchField(configs[0]?.key ?? '');
+      setBatchField(configs[0]?.key ?? '');
     }
   }, [originalData]);
 
@@ -197,14 +197,6 @@ export default function DataEditModal({ visible, onCancel, onSuccess, dataType, 
   const handleSave = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await updateDataListAPI(dataType, editingData);
 
       if (result.success) {

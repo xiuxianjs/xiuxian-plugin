@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
 import { message } from 'antd';
-import { useAuth } from '@/contexts/AuthContext';
 import { getNajieAPI, updateNajieAPI } from '@/api/auth';
 import { Najie } from '@/types/types';
 import { pageSize } from '@/config';
 
 export const useNajieManagerCode = () => {
-  const { user } = useAuth();
   const [najieList, setNajieList] = useState<Najie[]>([]);
   const [loading, setLoading] = useState(false);
   const [searchText, setSearchText] = useState('');
@@ -25,22 +23,8 @@ export const useNajieManagerCode = () => {
 
   // 获取背包数据
   const fetchNajie = async (page = 1, pSize = pageSize) => {
-    if (!user) {
-      return;
-    }
-
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
-      console.log('Fetching najie data with token:', token);
-
       const result = await getNajieAPI({
         page,
         pageSize: pSize,
@@ -51,7 +35,7 @@ export const useNajieManagerCode = () => {
         setNajieList(result.data.list);
         setPagination(result.data.pagination);
       } else {
-  message.error(result.message ?? '获取背包数据失败');
+        message.error(result.message ?? '获取背包数据失败');
       }
     } catch (error) {
       console.error('获取背包数据失败:', error);
@@ -63,7 +47,7 @@ export const useNajieManagerCode = () => {
 
   useEffect(() => {
     void fetchNajie(1, pageSize);
-  }, [user]);
+  }, []);
 
   // 处理搜索变化
   const handleSearchAndFilter = () => {
@@ -94,17 +78,7 @@ export const useNajieManagerCode = () => {
   const handleSaveNajie = async (updatedNajie: Najie) => {
     setEditLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
-      console.log('Saving najie data with token:', token, updatedNajie);
-
-  const result = await updateNajieAPI(updatedNajie as any);
+      const result = await updateNajieAPI(updatedNajie as any);
 
       if (result.success) {
         message.success('背包更新成功');
@@ -112,7 +86,7 @@ export const useNajieManagerCode = () => {
         // 刷新数据
         await fetchNajie(pagination.current, pagination.pageSize);
       } else {
-  message.error(result.message ?? '背包更新失败');
+        message.error(result.message ?? '背包更新失败');
       }
     } catch (error) {
       console.error('背包更新失败:', error);

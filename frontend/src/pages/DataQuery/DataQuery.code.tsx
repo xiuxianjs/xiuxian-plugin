@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
 import { message } from 'antd';
-import { useAuth } from '@/contexts/AuthContext';
 import { getDataListAPI } from '@/api/auth';
 import { pageSize } from '@/config';
 
@@ -64,7 +63,6 @@ interface DataItem {
 }
 
 export const useDataQueryCode = () => {
-  const { user } = useAuth();
   const [dataTypes] = useState(Object.keys(DATA_TYPE_MAP));
   const [selectedDataType, setSelectedDataType] = useState<string>('');
   const [dataList, setDataList] = useState<DataItem[]>([]);
@@ -82,26 +80,17 @@ export const useDataQueryCode = () => {
 
   // 获取数据类型显示名称
   const getDataTypeDisplayName = (type: string) => {
-  return DATA_TYPE_MAP[type as keyof typeof DATA_TYPE_MAP] ?? type;
+    return DATA_TYPE_MAP[type as keyof typeof DATA_TYPE_MAP] ?? type;
   };
 
   // 获取数据列表
   const fetchDataList = async (dataType: string, page = 1, pSize = pageSize) => {
-    if (!dataType || !user) {
+    if (!dataType) {
       return;
     }
 
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-        setDataList([]);
-
-        return;
-      }
-
       const result = await getDataListAPI(dataType, {
         page,
         pageSize: pSize,
@@ -223,11 +212,7 @@ export const useDataQueryCode = () => {
           );
         }
         if (typeof value === 'boolean') {
-          return (
-            <span className={`px-2 py-1 rounded-full text-xs ${value ? 'bg-green-500/20' : 'bg-red-500/20'}`}>
-              {value ? '是' : '否'}
-            </span>
-          );
+          return <span className={`px-2 py-1 rounded-full text-xs ${value ? 'bg-green-500/20' : 'bg-red-500/20'}`}>{value ? '是' : '否'}</span>;
         }
         if (typeof value === 'number') {
           return <span className='text-green-400'>{value.toLocaleString()}</span>;

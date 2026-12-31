@@ -15,12 +15,6 @@ export const menuItems = [
     permission: Permission.GAME_USERS
   },
   {
-    label: '账户管理',
-    icon: '👤',
-    path: '/admin-users',
-    permission: Permission.USER_VIEW
-  },
-  {
     label: '宗门管理',
     icon: '🏛️',
     path: '/associations',

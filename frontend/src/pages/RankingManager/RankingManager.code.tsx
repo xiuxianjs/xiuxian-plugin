@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { message } from 'antd';
-import { useAuth } from '@/contexts/AuthContext';
 import { getRankingsAPI, getRankingsStatsAPI, triggerRankingCalculationAPI } from '@/api/auth';
 import { RankingItem, RankingStats } from '@/types/types';
 
@@ -30,7 +29,6 @@ export const rankingTypes = [
 ];
 
 export const useRankingManagerCode = () => {
-  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [rankingStats, setRankingStats] = useState<RankingStats | null>(null);
   const [selectedRankingType, setSelectedRankingType] = useState<string>('ASSOCIATION_POWER');
@@ -39,19 +37,7 @@ export const useRankingManagerCode = () => {
 
   // 获取排名统计信息
   const fetchRankingStats = async () => {
-    if (!user) {
-      return;
-    }
-
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await getRankingsStatsAPI();
 
       if (result.success && result.data) {
@@ -67,20 +53,8 @@ export const useRankingManagerCode = () => {
 
   // 获取排名数据
   const fetchRankingData = async (type: string, limit: number) => {
-    if (!user) {
-      return;
-    }
-
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await getRankingsAPI({
         type,
         limit
@@ -101,19 +75,7 @@ export const useRankingManagerCode = () => {
 
   // 触发排名计算
   const handleTriggerCalculation = async () => {
-    if (!user) {
-      return;
-    }
-
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       message.loading('正在计算排名...', 0);
       const result = await triggerRankingCalculationAPI();
 
@@ -137,7 +99,7 @@ export const useRankingManagerCode = () => {
   useEffect(() => {
     void fetchRankingStats();
     void fetchRankingData(selectedRankingType, rankingLimit);
-  }, [user]);
+  }, []);
 
   // 处理排名类型变化
   const handleRankingTypeChange = (type: string) => {

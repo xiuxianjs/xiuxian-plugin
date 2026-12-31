@@ -1,16 +1,15 @@
 import { getAppConfig } from './model';
 import { initPostlog } from './model/posthog';
-import { initDefaultAdmin } from './route/core/auth';
+import { koaRouter } from './route/panel';
 import { startAllTasks } from './task/index';
 export default defineChildren({
+  register() {
+    return { koaRouter, panelTitle: '修仙管理' };
+  },
   onCreated() {
     logger.info('修仙扩展启动');
     // 初始化日志
     initPostlog();
-    // 初始化默认管理员
-    initDefaultAdmin().catch(error => {
-      logger.error('初始化默认管理员失败:', error);
-    });
     // task是否关闭启动，使用框架层配置
     const value = getAppConfig();
 

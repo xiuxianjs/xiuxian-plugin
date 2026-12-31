@@ -1,29 +1,15 @@
 import { useState, useEffect } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
 import { getGameUsersStatsAPI, getAssociationsStatsAPI, getRankingsStatsAPI, getTaskStatusAPI } from '@/api/auth';
 import { DashboardStats } from '@/types/types';
 
 export const useDashboardCode = () => {
-  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [stats, setStats] = useState<DashboardStats | null>(null);
 
   // 获取统计数据
   const fetchStats = async () => {
-    if (!user) {
-      return;
-    }
-
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        console.error('未找到登录令牌');
-
-        return;
-      }
-
       // 并行获取所有统计数据
       const [userStats, associationStats, rankingStats, taskStats] = await Promise.all([
         getGameUsersStatsAPI(),
@@ -73,7 +59,7 @@ export const useDashboardCode = () => {
 
   useEffect(() => {
     void fetchStats();
-  }, [user]);
+  }, []);
 
   return {
     loading,

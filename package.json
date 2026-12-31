@@ -44,7 +44,7 @@
     "@types/md5": "^2.3.5",
     "@types/node": "^22.10.5",
     "@types/node-schedule": "^2.1.7",
-    "alemonjs": "2.1.150",
+    "alemonjs": "2.2.0",
     "cssnano": "^8",
     "eslint": "^9.14.0",
     "eslint-config-prettier": "^9.1.0",
@@ -77,7 +77,11 @@
     }
   },
   "packageManager": "yarn@1.22.22",
+  "peerDependencies": {
+    "alemonjs": "^2.2.0"
+  },
   "dependencies": {
+    "koa-router": "^14.0.0",
     "@alemonjs/db": "^0.0.28",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.13",

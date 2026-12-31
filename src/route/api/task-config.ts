@@ -1,5 +1,5 @@
 import { Context } from 'koa';
-import { validatePermission, validateToken, Permission } from '@src/route/core/auth';
+import { validatePermission, Permission } from '@src/route/core/auth';
 import { getConfig, setConfig } from '@src/model';
 import { startSingleTask, stopTask, restartTask, startAllTasks, stopAllTasks, restartAllTasks } from '@src/task/index';
 import { TaskMap } from '@src/model/task';
@@ -125,32 +125,7 @@ export const PATCH = async (ctx: Context) => {
 // 任务控制接口
 export const PUT = async (ctx: Context) => {
   try {
-    // 验证管理员权限
-    const token = ctx.request.headers.authorization?.replace('Bearer ', '');
-
-    if (!token) {
-      ctx.status = 401;
-      ctx.body = {
-        code: 401,
-        message: '需要登录',
-        data: null
-      };
-
-      return;
-    }
-
-    const user = await validateToken(token);
-
-    if (user?.role !== 'admin') {
-      ctx.status = 403;
-      ctx.body = {
-        code: 403,
-        message: '权限不足',
-        data: null
-      };
-
-      return;
-    }
+    if (!(await validatePermission(ctx, [Permission.SYSTEM_TASKS]))) { return; }
 
     const body = ctx.request.body;
 

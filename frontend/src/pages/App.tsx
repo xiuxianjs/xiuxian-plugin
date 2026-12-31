@@ -1,13 +1,12 @@
 import { Outlet } from 'react-router-dom';
 import classNames from 'classnames';
-import { Dropdown, Button, Space, Avatar } from 'antd';
 import { menuItems } from '@/config';
 import { useAppCode } from './App.code';
 import { usePermissions } from '@/contexts/PermissionContext';
 
 // 内部菜单组件
 function AppContent() {
-  const { user, navigate, sidebarCollapsed, isMobile, mobileMenuOpen, handleLogout, toggleSidebar, closeMobileMenu } = useAppCode();
+  const { navigate, sidebarCollapsed, isMobile, mobileMenuOpen, toggleSidebar, closeMobileMenu } = useAppCode();
   const { hasPermission } = usePermissions();
 
   // 过滤有权限的菜单项
@@ -92,32 +91,6 @@ function AppContent() {
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
                 </svg>
               </button>
-            </div>
-
-            <div className='flex items-center'>
-              <Dropdown
-                menu={{
-                  items: [
-                    { key: 'profile', label: '个人设置' },
-                    { key: 'logout', label: '退出登录' }
-                  ],
-                  onClick: ({ key }) => {
-                    if (key === 'profile') {
-                      void navigate('/profile');
-                    } else if (key === 'logout') {
-                      void handleLogout();
-                    }
-                  }
-                }}
-                trigger={['click']}
-              >
-                <Button>
-                  <Space>
-                    <Avatar size={24}>👤</Avatar>
-                    <span className='hidden sm:block truncate max-w-24'>{user?.username ?? '管理员'}</span>
-                  </Space>
-                </Button>
-              </Dropdown>
             </div>
           </div>
         </header>

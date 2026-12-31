@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
 import { message } from 'antd';
-import { useAuth } from '@/contexts/AuthContext';
 import { getGameUsersAPI, getGameUsersStatsAPI, updateGameUserAPI } from '@/api/auth';
 import { GameUser } from '@/types/types';
 import { levelNames, pageSize } from '@/config';
 
 export const useUserManagerCode = () => {
-  const { user } = useAuth();
   const [gameUsers, setGameUsers] = useState<GameUser[]>([]);
   const [loading, setLoading] = useState(false);
   const [searchText, setSearchText] = useState('');
@@ -36,20 +34,8 @@ export const useUserManagerCode = () => {
 
   // 获取游戏用户数据
   const fetchGameUsers = async (page = 1, pSize = pageSize) => {
-    if (!user) {
-      return;
-    }
-
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await getGameUsersAPI({
         page,
         pageSize: pSize,
@@ -60,7 +46,7 @@ export const useUserManagerCode = () => {
         setGameUsers(result.data.list);
         setPagination(result.data.pagination);
       } else {
-  message.error(result.message ?? '获取用户数据失败');
+        message.error(result.message ?? '获取用户数据失败');
       }
     } catch (error) {
       console.error('获取游戏用户数据失败:', error);
@@ -73,7 +59,7 @@ export const useUserManagerCode = () => {
   useEffect(() => {
     void fetchGameUsers(1, 20);
     void fetchStats();
-  }, [user]);
+  }, []);
 
   // 处理搜索和筛选变化
   const handleSearchAndFilter = async () => {
@@ -88,7 +74,7 @@ export const useUserManagerCode = () => {
 
   // 获取境界名称
   const getLevelName = (levelId: number) => {
-  return levelNames[levelId] ?? `境界${levelId}`;
+    return levelNames[levelId] ?? `境界${levelId}`;
   };
 
   // 获取性别显示
@@ -101,7 +87,7 @@ export const useUserManagerCode = () => {
     if (!linggen) {
       return 'default';
     }
-  const name = (linggen as { name?: string })?.name ?? '';
+    const name = (linggen as { name?: string })?.name ?? '';
 
     if (name.includes('混沌') || name.includes('天五') || name.includes('九转')) {
       return 'gold';
@@ -118,19 +104,7 @@ export const useUserManagerCode = () => {
 
   // 获取统计数据
   const fetchStats = async () => {
-    if (!user) {
-      return;
-    }
-
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await getGameUsersStatsAPI(searchText);
 
       if (result.success && result.data) {
@@ -151,14 +125,6 @@ export const useUserManagerCode = () => {
   const handleSaveUser = async (updatedUser: GameUser) => {
     setEditLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await updateGameUserAPI(updatedUser.id, updatedUser);
 
       if (result.success) {
@@ -168,7 +134,7 @@ export const useUserManagerCode = () => {
         void fetchGameUsers(pagination.current, pagination.pageSize);
         void fetchStats();
       } else {
-  message.error(result.message ?? '用户更新失败');
+        message.error(result.message ?? '用户更新失败');
       }
     } catch (error) {
       console.error('用户更新失败:', error);

@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/contexts/AuthContext';
 
 export const useAppCode = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,11 +23,6 @@ export const useAppCode = () => {
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  const handleLogout = () => {
-    logout();
-    void navigate('/login');
-  };
-
   const toggleSidebar = () => {
     if (isMobile) {
       setMobileMenuOpen(!mobileMenuOpen);
@@ -45,14 +38,11 @@ export const useAppCode = () => {
   };
 
   return {
-    user,
-    logout,
     sidebarCollapsed,
     setSidebarCollapsed,
     isMobile,
     mobileMenuOpen,
     setMobileMenuOpen,
-    handleLogout,
     toggleSidebar,
     closeMobileMenu,
     navigate

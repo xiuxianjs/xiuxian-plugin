@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Table, message, Tag, Form, Button, Card, Space } from 'antd';
 import { ClockCircleOutlined, PlayCircleOutlined, PauseCircleOutlined, SettingOutlined } from '@ant-design/icons';
-import { useAuth } from '@/contexts/AuthContext';
 import { getTaskConfigAPI, updateTaskConfigAPI, restartTasksAPI, getTaskStatusAPI, taskControlAPI } from '@/api/auth';
 import type { ColumnsType } from 'antd/es/table';
 import { TaskInfo } from '@/types/types';
@@ -37,7 +36,6 @@ const taskNames: {
 };
 
 export default function TaskManager() {
-  const { user } = useAuth();
   const [loading] = useState(false);
   const [tasks, setTasks] = useState<TaskInfo[]>([]);
   const [taskConfig, setTaskConfig] = useState<{ [key: string]: string }>({});
@@ -92,7 +90,7 @@ export default function TaskManager() {
     };
 
     return Object.entries(config).map(([name, schedule]) => {
-  const taskInfo = taskDescriptions[name] ?? {
+      const taskInfo = taskDescriptions[name] ?? {
         description: name,
         type: 'system' as const
       };
@@ -104,7 +102,7 @@ export default function TaskManager() {
         schedule,
         status: status?.running ? 'running' : 'stopped',
         lastRun: new Date().toISOString(),
-  nextRun: status?.nextInvocation ?? new Date(Date.now() + 60000).toISOString(),
+        nextRun: status?.nextInvocation ?? new Date(Date.now() + 60000).toISOString(),
         type: taskInfo.type
       };
     });
@@ -163,21 +161,13 @@ export default function TaskManager() {
   // 获取任务配置
   const fetchTaskConfig = async () => {
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await getTaskConfigAPI();
 
       if (result.success && result.data) {
         setTaskConfig(result.data);
         setTasks(generateTasksFromConfig(result.data));
       } else {
-  message.error(result.message ?? '获取配置失败');
+        message.error(result.message ?? '获取配置失败');
       }
     } catch (error) {
       console.error('获取任务配置失败:', error);
@@ -188,16 +178,11 @@ export default function TaskManager() {
   // 获取任务状态
   const fetchTaskStatus = async () => {
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        return;
-      }
-
       const result = await getTaskStatusAPI();
 
       if (result.success && result.data) {
-        setTasks(prevTasks => prevTasks.map(task => ({
+        setTasks(prevTasks =>
+          prevTasks.map(task => ({
             ...task,
             status: result.data![task.name]?.running ? 'running' : 'stopped',
             nextRun: result.data![task.name]?.nextInvocation ?? new Date(Date.now() + 60000).toISOString()
@@ -212,19 +197,11 @@ export default function TaskManager() {
   useEffect(() => {
     void fetchTaskConfig();
     void fetchTaskStatus(); // 启动时也获取一次状态
-  }, [user]);
+  }, []);
 
   // 启动所有任务
   const handleStartAllTasks = async () => {
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       message.loading('正在启动所有任务...', 0);
       const result = await taskControlAPI('startAll');
 
@@ -247,14 +224,6 @@ export default function TaskManager() {
   // 停止所有任务
   const handleStopAllTasks = async () => {
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       message.loading('正在停止所有任务...', 0);
       const result = await taskControlAPI('stopAll');
 
@@ -265,7 +234,7 @@ export default function TaskManager() {
         // 重新获取配置
         void fetchTaskConfig();
       } else {
-  message.error(result.message ?? '停止失败');
+        message.error(result.message ?? '停止失败');
       }
     } catch (error) {
       message.destroy();
@@ -277,14 +246,6 @@ export default function TaskManager() {
   // 重启所有任务
   const handleRestartTasks = async () => {
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       message.loading('正在重启所有任务...', 0);
       const result = await restartTasksAPI();
 
@@ -312,14 +273,6 @@ export default function TaskManager() {
   // 保存配置
   const handleSaveConfig = async (values: { [key: string]: string }) => {
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       message.loading('正在保存配置...', 0);
       const result = await updateTaskConfigAPI(values);
 
@@ -348,16 +301,33 @@ export default function TaskManager() {
           <p className='text-sm mt-2 mb-0'>系统定时任务和配置</p>
         </div>
         <Space wrap>
-          <Button type='primary' icon={<PlayCircleOutlined />} onClick={() => { void handleStartAllTasks(); }}>
+          <Button
+            type='primary'
+            icon={<PlayCircleOutlined />}
+            onClick={() => {
+              void handleStartAllTasks();
+            }}
+          >
             启动所有任务
           </Button>
-          <Button danger icon={<PauseCircleOutlined />} onClick={() => { void handleStopAllTasks(); }}>
+          <Button
+            danger
+            icon={<PauseCircleOutlined />}
+            onClick={() => {
+              void handleStopAllTasks();
+            }}
+          >
             停止所有任务
           </Button>
           <Button icon={<SettingOutlined />} onClick={handleOpenConfig}>
             编辑配置
           </Button>
-          <Button icon={<ClockCircleOutlined />} onClick={() => { void handleRestartTasks(); }}>
+          <Button
+            icon={<ClockCircleOutlined />}
+            onClick={() => {
+              void handleRestartTasks();
+            }}
+          >
             重启所有任务
           </Button>
           <Button
@@ -383,7 +353,9 @@ export default function TaskManager() {
         setConfigDrawerVisible={setConfigDrawerVisible}
         configForm={configForm}
         taskConfig={taskConfig}
-        handleSaveConfig={(values) => { void handleSaveConfig(values); }}
+        handleSaveConfig={values => {
+          void handleSaveConfig(values);
+        }}
       />
     </div>
   );

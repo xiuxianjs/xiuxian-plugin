@@ -13,14 +13,14 @@ export const getNajieAPI = async (
   success: boolean;
   data?: {
     list: any[];
-    corruptedList: any[];
+    corruptedList?: any[];
     pagination: {
       current: number;
       pageSize: number;
       total: number;
       totalPages: number;
     };
-    corruptedPagination: {
+    corruptedPagination?: {
       current: number;
       pageSize: number;
       total: number;

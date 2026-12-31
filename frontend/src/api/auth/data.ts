@@ -109,7 +109,6 @@ export const updateDataListAPI = async (
 
 // 批量更新数据API（支持分块处理）
 export const batchUpdateDataAPI = async (
-  token: string,
   dataType: string,
   updates: Array<{ index: number; data: any }>,
   chunkSize = 100

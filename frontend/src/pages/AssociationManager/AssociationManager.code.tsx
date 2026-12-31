@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
 import { message } from 'antd';
-import { useAuth } from '@/contexts/AuthContext';
 import { getAssociationsAPI, getAssociationsStatsAPI } from '@/api/auth';
 import { AssociationManagerPageSize, levelNames } from '@/config';
 import { Association } from '@/types/types';
 
 export const useAssociationManagerCode = () => {
-  const { user } = useAuth();
   const [associations, setAssociations] = useState<Association[]>([]);
   const [loading, setLoading] = useState(false);
   const [searchText, setSearchText] = useState('');
@@ -33,20 +31,8 @@ export const useAssociationManagerCode = () => {
 
   // 获取宗门数据
   const fetchAssociations = async (page = 1, pSize = AssociationManagerPageSize) => {
-    if (!user) {
-      return;
-    }
-
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await getAssociationsAPI({
         page,
         pageSize: pSize,
@@ -69,19 +55,7 @@ export const useAssociationManagerCode = () => {
 
   // 获取统计数据
   const fetchStats = async () => {
-    if (!user) {
-      return;
-    }
-
     try {
-      const token = localStorage.getItem('token');
-
-      if (!token) {
-        message.error('未找到登录令牌');
-
-        return;
-      }
-
       const result = await getAssociationsStatsAPI({
         search: searchText
       });
@@ -97,7 +71,7 @@ export const useAssociationManagerCode = () => {
   useEffect(() => {
     void fetchAssociations(1, AssociationManagerPageSize);
     void fetchStats();
-  }, [user]);
+  }, []);
 
   // 处理搜索变化
   const handleSearchAndFilter = () => {
