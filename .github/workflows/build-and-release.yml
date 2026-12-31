@@ -1,0 +1,45 @@
+name: 发布新版本
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 版本号或递增类型，留空自动递增 patch
+        type: string
+      runner-type:
+        description: 选择运行器类型
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - ubuntu-latest
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.runner-type }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: 发布到 release 分支
+        env:
+          VERSION: ${{ inputs.version }}
+          npm_config_registry: https://registry.npmjs.org
+          YARN_IGNORE_ENGINES: 'true'
+          HUSKY: '0'
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: |
+          corepack enable
+          npm run release -- --ci -- "${VERSION:-patch}"
