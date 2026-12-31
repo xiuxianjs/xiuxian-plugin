@@ -2,11 +2,59 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "open-browser",
-      "type": "shell",
-      "command": "open http://localhost:8080",
-      "presentation": {
-        "reveal": "never"
+      "label": "dev",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "view",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "view"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "dev-fe",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "dev-fe"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "build",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
       }
     }
   ]

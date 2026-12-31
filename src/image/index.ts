@@ -109,7 +109,7 @@ const map = {
 // 简易内存缓存结构：每种页面+用户 只保存最近一次数据渲染结果
 interface ShotCacheEntry {
   hash: string;
-  buffer: Buffer | string | false | undefined;
+  buffer: Buffer;
   at: number;
 }
 const shotCache = new Map<string, ShotCacheEntry>();
@@ -133,7 +133,7 @@ export async function screenshot(name: keyof typeof map, uid: number | string, d
   const component = map[name] as ComponentType;
 
   if (!enableCache) {
-    return await renderComponentIsHtmlToBuffer(component, data);
+    return (await renderComponentIsHtmlToBuffer(component, data)) ?? false;
   }
 
   // 计算数据哈希；若序列化失败则退回不缓存
@@ -142,7 +142,7 @@ export async function screenshot(name: keyof typeof map, uid: number | string, d
   try {
     hash = md5(JSON.stringify(data));
   } catch {
-    return await renderComponentIsHtmlToBuffer(component, data);
+    return (await renderComponentIsHtmlToBuffer(component, data)) ?? false;
   }
 
   const cacheKey = `${keyBase}`;
@@ -154,6 +154,7 @@ export async function screenshot(name: keyof typeof map, uid: number | string, d
 
   const buffer = await renderComponentIsHtmlToBuffer(component, data);
 
+  if (!buffer) { return false; }
   shotCache.set(cacheKey, { hash, buffer, at: Date.now() });
 
   // 简单回收：超过 200 条时删最早的 50 条

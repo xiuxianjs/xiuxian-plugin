@@ -34,7 +34,14 @@ const getCommandIcon = (title: string) => {
   return '✨';
 };
 
-const Help = ({ helpData = [], page = 1, pageSize, total }) => {
+interface HelpProps {
+  helpData?: { group: string; list?: { title: string; desc: string }[] }[];
+  page?: number;
+  pageSize?: number;
+  total?: number;
+}
+
+const Help = ({ helpData = [], page = 1, pageSize, total }: HelpProps) => {
   return (
     <HTML linkStyleSheets={[saURL]}>
       <BackgroundImage className='bg-[length:100%_100%] bg-center  elem-default default-mode text-[18px] text-brand font-sans ' src={[backgroundURL]}>

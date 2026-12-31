@@ -5,18 +5,32 @@
       "name": "dev",
       "type": "node",
       "request": "launch",
-      "runtimeArgs": ["dev"],
+      "runtimeArgs": [
+        "dev"
+      ],
       "runtimeExecutable": "yarn",
-      "skipFiles": ["<node_internals>/**"]
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "console": "integratedTerminal"
     },
     {
       "name": "jsxp",
       "type": "node",
       "request": "launch",
-      "runtimeArgs": ["dev", "--view"],
+      "runtimeArgs": [
+        "view"
+      ],
       "runtimeExecutable": "yarn",
-      "skipFiles": ["<node_internals>/**"],
-      "preLaunchTask": "open-browser"
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "serverReadyAction": {
+        "pattern": "(https?://(?:127\\.0\\.0\\.1|localhost):[0-9]+/\\S*)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      },
+      "console": "internalConsole"
     }
   ]
 }

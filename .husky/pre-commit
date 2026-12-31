@@ -1,2 +1,4 @@
-find . -name '.DS_Store' -type f -delete
-npm run eslint
+#!/usr/bin/env sh
+set -e
+
+npx lint-staged

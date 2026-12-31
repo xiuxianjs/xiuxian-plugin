@@ -1,23 +1,30 @@
 {
-  // 保存时自动修复
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "always",
     "source.fixAll": "always"
   },
-  // 启用 ESLint 验证
-  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
   "cSpell.words": [
     "alemongo",
     "alemonjs",
-    "islucky",
     "jsxp",
+    "lvyjs",
+    "ningmengchongshui",
+    "xiuxian",
+    "islucky",
     "kurmoc",
     "kuromc",
-    "lvyjs",
     "Najie",
     "networkidle",
-    "ningmengchongshui",
-    "puppeteerrc",
-    "xiuxian"
+    "puppeteerrc"
   ]
 }

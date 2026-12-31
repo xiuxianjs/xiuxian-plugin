@@ -5,41 +5,37 @@
   "author": "ningmengchongshui",
   "type": "module",
   "main": "./lib/index.js",
+  "files": [
+    "lib",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "!lib/desktop.*"
+  ],
   "exports": {
     ".": "./lib/index.js",
     "./package": "./package.json"
   },
   "scripts": {
-    "app": "node index.js",
     "dev": "npx lvy app.ts --serverPort 17187",
+    "app": "node index.js",
     "view": "npx lvy app.ts --jsxp",
     "build": "lvy build",
     "dev-fe": "yarn --cwd frontend dev",
     "bundle": "yarn --cwd frontend install && yarn --cwd frontend build && yarn install && yarn build",
+    "test": "lvy build && node --check lib/index.js && node --test test/*.test.mjs",
     "eslint": "eslint src --fix",
+    "lint": "eslint src",
     "format": "prettier --write .",
-    "check-format": "git diff --exit-code",
-    "prepare": "husky"
-  },
-  "dependencies": {
-    "classnames": "^2.5.1",
-    "dayjs": "^1.11.13",
-    "jsxp": "^1.4.0",
-    "koa-bodyparser": "^4.4.1",
-    "lodash-es": "^4.17.21",
-    "md5": "^2.3.0",
-    "minio": "^8.0.6",
-    "node-schedule": "^2.1.1",
-    "posthog-node": "^5.7.0",
-    "sharp": "^0.34.3",
-    "svg-captcha": "^1.4.0"
+    "check-format": "prettier --check .",
+    "prepare": "husky",
+    "precommit": "lint-staged"
   },
   "devDependencies": {
-    "@alemonjs/db": "^0.0.20",
-    "@alemonjs/discord": "^2.1.25",
-    "@alemonjs/onebot": "^2.1.21",
+    "@alemonjs/discord": "^2.1.28",
+    "@alemonjs/onebot": "^2.1.24",
     "@alemonjs/process": "^0.0.8",
-    "@alemonjs/qq-bot": "^2.1.35",
+    "@alemonjs/qq-bot": "^2.1.64",
     "@eslint/js": "^9.18.0",
     "@types/koa-bodyparser": "^4.3.12",
     "@types/koa-router": "^7.4.8",
@@ -47,7 +43,7 @@
     "@types/md5": "^2.3.5",
     "@types/node": "^22.10.5",
     "@types/node-schedule": "^2.1.7",
-    "alemonjs": "2.1.103",
+    "alemonjs": "2.1.150",
     "cssnano": "^8",
     "eslint": "^9.14.0",
     "eslint-config-prettier": "^9.1.0",
@@ -57,17 +53,43 @@
     "globals": "^15.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
-    "lvyjs": "0.3.0-alpha.5",
+    "lvyjs": "0.4.0",
+    "lvyjs-plugin-postcss": "^0.2.0",
     "prettier": "^3",
     "sass": "^1.90.0",
     "tailwindcss": "3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.19.1"
   },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix --max-warnings=0 --no-warn-ignored"
+    ],
+    "*.{json,md,yml,yaml,css,scss,html}": [
+      "prettier --write"
+    ]
+  },
   "alemonjs": {
     "web": {
       "root": "dist"
     }
   },
-  "packageManager": "yarn@1.22.22"
+  "packageManager": "yarn@1.22.22",
+  "dependencies": {
+    "@alemonjs/db": "^0.0.28",
+    "classnames": "^2.5.1",
+    "dayjs": "^1.11.13",
+    "jsxp": "^1.5.1",
+    "koa-bodyparser": "^4.4.1",
+    "lodash": "^4.18.1",
+    "lodash-es": "^4.17.21",
+    "md5": "^2.3.0",
+    "minio": "^8.0.6",
+    "node-schedule": "^2.1.1",
+    "posthog-node": "^5.7.0",
+    "react": "^19.2.5",
+    "sharp": "^0.34.3",
+    "svg-captcha": "^1.4.0"
+  }
 }
