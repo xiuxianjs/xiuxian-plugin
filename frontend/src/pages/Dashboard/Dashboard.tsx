@@ -38,7 +38,7 @@ export default function Dashboard() {
     {
       title: '战力',
       key: 'power',
-  render: (_, record) => <span>{(record.power ?? 0).toLocaleString()}</span>
+      render: (_, record) => <span>{(record.power ?? 0).toLocaleString()}</span>
     }
   ];
 
@@ -63,12 +63,12 @@ export default function Dashboard() {
     {
       title: '总战力',
       key: 'power',
-  render: (_, record) => <span>{(record.power ?? 0).toLocaleString()}</span>
+      render: (_, record) => <span>{(record.power ?? 0).toLocaleString()}</span>
     },
     {
       title: '灵石池',
       key: 'lingshi',
-  render: (_, record) => <span>{(record.lingshi ?? 0).toLocaleString()}</span>
+      render: (_, record) => <span>{(record.lingshi ?? 0).toLocaleString()}</span>
     }
   ];
 
@@ -123,8 +123,10 @@ export default function Dashboard() {
             </Col>
             <Col xs={24} md={6}>
               <Card>
-                <Statistic title='数据更新时间' value={new Date(stats.rankings.lastUpdate).toLocaleString('zh-CN')} />
-                <Typography.Text type='secondary'>最后更新: {new Date(stats.rankings.lastUpdate).toLocaleString('zh-CN')}</Typography.Text>
+                <Statistic title='数据更新时间' value={stats.rankings.lastUpdate ? new Date(stats.rankings.lastUpdate).toLocaleString('zh-CN') : '暂无更新'} />
+                <Typography.Text type='secondary'>
+                  最后更新: {stats.rankings.lastUpdate ? new Date(stats.rankings.lastUpdate).toLocaleString('zh-CN') : '暂无更新'}
+                </Typography.Text>
               </Card>
             </Col>
           </Row>

@@ -65,12 +65,12 @@ export default function RankingManager() {
   return (
     <div className='min-h-screen bg-gray-200 p-4'>
       {/* 页面标题和操作按钮 */}
-      <div className='flex justify-between items-center mb-6'>
+      <div className='flex justify-between items-center mb-6 flex-wrap gap-4'>
         <div>
           <h1 className='text-2xl font-bold m-0'>排行榜管理</h1>
           <p className='text-sm mt-2 mb-0'>管理修仙界各种排行榜数据</p>
         </div>
-        <Space>
+        <Space wrap>
           <Button type='primary' icon={<TrophyOutlined />} onClick={() => void handleTriggerCalculation()}>
             重新计算排名
           </Button>

@@ -1,4 +1,5 @@
-import { Outlet } from 'react-router-dom';
+import { CrownOutlined } from '@ant-design/icons';
+import { Outlet, useLocation } from 'react-router-dom';
 import classNames from 'classnames';
 import { menuItems } from '@/config';
 import { useAppCode } from './App.code';
@@ -7,6 +8,7 @@ import { usePermissions } from '@/contexts/PermissionContext';
 // 内部菜单组件
 function AppContent() {
   const { navigate, sidebarCollapsed, isMobile, mobileMenuOpen, toggleSidebar, closeMobileMenu } = useAppCode();
+  const { pathname } = useLocation();
   const { hasPermission } = usePermissions();
 
   // 过滤有权限的菜单项
@@ -15,11 +17,11 @@ function AppContent() {
   return (
     <div className='h-full'>
       {/* 移动端遮罩层 */}
-      {isMobile && mobileMenuOpen && <div className='fixed inset-0 z-40 lg:hidden' onClick={closeMobileMenu} />}
+      {isMobile && mobileMenuOpen && <div className='fixed inset-0 z-40 bg-black/20 lg:hidden' onClick={closeMobileMenu} />}
 
       {/* 侧边栏 */}
       <div
-        className={classNames('fixed left-0 top-0 h-full z-50 transition-all duration-300 bg-slate-300', {
+        className={classNames('fixed left-0 top-0 h-full z-50 transition-all duration-300 workbench-nav', {
           // 桌面端
           'w-16': !isMobile && sidebarCollapsed,
           'w-48': !isMobile && !sidebarCollapsed,
@@ -33,7 +35,7 @@ function AppContent() {
           {/* Logo区域 */}
           <div className='h-20 flex items-center justify-center px-4'>
             <div className='w-12 h-12 flex items-center justify-center flex-shrink-0'>
-              <span>👑</span>
+              <CrownOutlined className='text-xl' />
             </div>
             {(!sidebarCollapsed || isMobile) && (
               <div className='ml-3 min-w-0'>
@@ -48,14 +50,19 @@ function AppContent() {
             {visibleMenuItems.map(item => (
               <button
                 key={item.path}
+                aria-label={item.label}
+                title={sidebarCollapsed ? item.label : undefined}
+                aria-current={pathname === item.path ? 'page' : undefined}
                 onClick={() => {
                   void navigate(item.path);
                   closeMobileMenu();
                 }}
                 className='w-full mb-2'
               >
-                <div className='flex items-center px-3 py-3'>
-                  <div className='text-lg flex-shrink-0'>{item.icon}</div>
+                <div className={classNames('flex items-center py-2', sidebarCollapsed && !isMobile ? 'justify-center' : 'px-3')}>
+                  <div className='text-lg flex-shrink-0'>
+                    <item.icon />
+                  </div>
                   {(!sidebarCollapsed || isMobile) && <span className='ml-3 truncate'>{item.label}</span>}
                 </div>
               </button>
@@ -76,7 +83,7 @@ function AppContent() {
       >
         {/* 固定顶部导航栏 */}
         <header
-          className={classNames('fixed top-0 right-0 z-40 h-20', {
+          className={classNames('workbench-header fixed top-0 right-0 z-40 h-16', {
             // 桌面端
             'left-16': !isMobile && sidebarCollapsed,
             'left-48': !isMobile && !sidebarCollapsed,
@@ -86,17 +93,18 @@ function AppContent() {
         >
           <div className='h-full flex items-center justify-between px-4 sm:px-6'>
             <div className='flex items-center space-x-4'>
-              <button onClick={toggleSidebar} className='p-2'>
+              <button onClick={toggleSidebar} aria-label='切换导航栏' className='p-2'>
                 <svg className='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
                 </svg>
               </button>
+              <h1 className='text-lg font-semibold'>{visibleMenuItems.find(item => item.path === pathname)?.label}</h1>
             </div>
           </div>
         </header>
 
         {/* 主内容区域 - 添加顶部边距避免被固定header遮挡 */}
-        <main className='flex-1 overflow-y-auto pt-20'>
+        <main className='flex-1 overflow-y-auto pt-16'>
           <Outlet />
         </main>
       </div>

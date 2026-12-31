@@ -363,6 +363,7 @@ const MuteManager: React.FC = () => {
   return (
     <div className='space-y-6 p-4 bg-slate-200'>
       <Card
+        className='mute-actions'
         title={
           <Space align='center'>
             <StopOutlined />
@@ -370,7 +371,7 @@ const MuteManager: React.FC = () => {
           </Space>
         }
         extra={
-          <Space>
+          <Space wrap>
             <Button type='primary' icon={<PlusOutlined />} onClick={() => setAddModalVisible(true)}>
               添加禁言
             </Button>

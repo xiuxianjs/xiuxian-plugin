@@ -1,1 +1,58 @@
 @import url('./assets/styles/tailwindcss.scss');
+
+body {
+  background: #f8f8f6;
+  color: #27231e;
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+}
+.workbench-nav {
+  background: white;
+  border-right: 1px solid #e9e7e2;
+}
+.workbench-header {
+  background: white;
+  border-bottom: 1px solid #e9e7e2;
+}
+.workbench-nav nav button {
+  border-radius: 8px;
+  color: #665e51;
+  &:hover {
+    background: #f6f5f2;
+  }
+  &[aria-current] {
+    background: #f8ecde;
+    color: #8e4b13;
+    font-weight: 600;
+  }
+}
+.workbench-header button:focus-visible,
+.workbench-nav button:focus-visible {
+  outline: 2px solid #8e4b13;
+}
+main :is(.bg-slate-200, .bg-gray-200) {
+  background-color: #f8f8f6;
+}
+
+@media (max-width: 760px) {
+  .mute-actions .ant-card-head-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 0;
+    gap: 10px;
+  }
+  .mute-actions .ant-card-extra {
+    margin-inline-start: 0;
+    max-width: 100%;
+  }
+  .mute-actions .ant-space {
+    max-width: 100%;
+  }
+  main .ant-card-head,
+  main .ant-card-body {
+    padding-inline: 14px;
+  }
+}

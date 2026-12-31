@@ -30,12 +30,12 @@ export default function DataQuery() {
   return (
     <div className='min-h-screen bg-gray-200 p-4'>
       {/* 页面标题和操作按钮 */}
-      <div className='flex justify-between items-center mb-6'>
+      <div className='flex justify-between items-center mb-6 flex-wrap gap-4'>
         <div>
           <h1 className='text-2xl font-bold m-0'>数据查询</h1>
           <p className='text-sm mt-2 mb-0'>查询和浏览游戏中的各种数据列表</p>
         </div>
-        <Space>
+        <Space wrap>
           <Button icon={<EditOutlined />} onClick={handleEdit} disabled={!selectedDataType}>
             编辑数据
           </Button>

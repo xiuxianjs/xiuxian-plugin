@@ -45,12 +45,14 @@ export default function CurrencyManager() {
   return (
     <div className='p-4 bg-slate-200'>
       {/* 页面标题和操作按钮 */}
-      <div className='flex justify-between items-center mb-6'>
+      <div className='flex justify-between items-center mb-6 flex-wrap gap-4'>
         <div>
-          <Typography.Title level={3} style={{ margin: 0 }}>货币管理系统</Typography.Title>
+          <Typography.Title level={3} style={{ margin: 0 }}>
+            货币管理系统
+          </Typography.Title>
           <Typography.Paragraph style={{ marginTop: 8, marginBottom: 0 }}>管理用户金币、月卡和充值记录</Typography.Paragraph>
         </div>
-        <Space>
+        <Space wrap>
           <Button
             type='primary'
             icon={<PlusOutlined />}
@@ -107,7 +109,9 @@ export default function CurrencyManager() {
           setSelectedUser(null);
           rechargeForm.resetFields();
         }}
-        onOk={(values) => { void handleRechargeOk(values); }}
+        onOk={values => {
+          void handleRechargeOk(values);
+        }}
         form={rechargeForm}
       />
     </div>

@@ -76,7 +76,7 @@ const MessagesPage: React.FC = () => {
         title: values.title,
         content: values.content,
         type: values.type,
-  priority: values.priority ?? 2,
+        priority: values.priority ?? 2,
         receivers: values.receivers ? values.receivers.split(',').map((id: string) => id.trim()) : [],
         expireTime: values.expireTime ? new Date(values.expireTime).getTime() : undefined
       };
@@ -146,7 +146,7 @@ const MessagesPage: React.FC = () => {
           activity: { color: 'orange', text: '活动通知' },
           personal: { color: 'purple', text: '个人消息' }
         };
-  const config = typeMap[type] ?? { color: 'default', text: type };
+        const config = typeMap[type] ?? { color: 'default', text: type };
 
         return <Tag color={config.color}>{config.text}</Tag>;
       }
@@ -163,7 +163,7 @@ const MessagesPage: React.FC = () => {
           3: { color: 'orange', text: '高' },
           4: { color: 'red', text: '紧急' }
         };
-  const config = priorityMap[priority] ?? { color: 'default', text: '普通' };
+        const config = priorityMap[priority] ?? { color: 'default', text: '普通' };
 
         return <Tag color={config.color}>{config.text}</Tag>;
       }
@@ -179,7 +179,7 @@ const MessagesPage: React.FC = () => {
           1: { color: 'green', text: '已读' },
           2: { color: 'default', text: '已删除' }
         };
-  const config = statusMap[status] ?? { color: 'default', text: '未知' };
+        const config = statusMap[status] ?? { color: 'default', text: '未知' };
 
         return <Tag color={config.color}>{config.text}</Tag>;
       }
@@ -189,7 +189,7 @@ const MessagesPage: React.FC = () => {
       dataIndex: 'senderName',
       key: 'senderName',
       width: 120,
-  render: (senderName: string) => senderName ?? '系统'
+      render: (senderName: string) => senderName ?? '系统'
     },
     {
       title: '创建时间',
@@ -203,7 +203,14 @@ const MessagesPage: React.FC = () => {
       key: 'action',
       width: 120,
       render: (_: any, record: any) => (
-        <Popconfirm title='确定要删除这条消息吗？' onConfirm={() => { void handleDeleteMessage(currentUserId, record.id); }} okText='确定' cancelText='取消'>
+        <Popconfirm
+          title='确定要删除这条消息吗？'
+          onConfirm={() => {
+            void handleDeleteMessage(currentUserId, record.id);
+          }}
+          okText='确定'
+          cancelText='取消'
+        >
           <Button type='link' size='small' danger icon={<DeleteOutlined />}>
             删除
           </Button>
@@ -219,16 +226,22 @@ const MessagesPage: React.FC = () => {
   return (
     <div className='min-h-screen bg-gray-200 p-4'>
       {/* 页面标题和操作按钮 */}
-      <div className='flex justify-between items-center mb-6'>
+      <div className='flex justify-between items-center mb-6 flex-wrap gap-4'>
         <div>
           <h1 className='text-2xl font-bold m-0'>站内信管理</h1>
           <p className='text-sm mt-2 mb-0'>管理修仙界道友的站内信系统</p>
         </div>
-        <Space>
+        <Space wrap>
           <Button type='primary' icon={<PlusOutlined />} onClick={() => setModalVisible(true)}>
             发送消息
           </Button>
-          <Button danger icon={<StopOutlined />} onClick={() => { void handleCleanExpired(); }}>
+          <Button
+            danger
+            icon={<StopOutlined />}
+            onClick={() => {
+              void handleCleanExpired();
+            }}
+          >
             清理过期
           </Button>
           <Button
@@ -277,9 +290,18 @@ const MessagesPage: React.FC = () => {
             placeholder='输入用户ID查看消息...'
             value={currentUserId}
             onChange={e => setCurrentUserId(e.target.value)}
-            onPressEnter={() => { void fetchMessages(currentUserId); }}
+            onPressEnter={() => {
+              void fetchMessages(currentUserId);
+            }}
           />
-          <Button type='primary' icon={<EyeOutlined />} onClick={() => { void fetchMessages(currentUserId); }} disabled={!currentUserId}>
+          <Button
+            type='primary'
+            icon={<EyeOutlined />}
+            onClick={() => {
+              void fetchMessages(currentUserId);
+            }}
+            disabled={!currentUserId}
+          >
             查看消息
           </Button>
         </Space.Compact>
@@ -293,6 +315,7 @@ const MessagesPage: React.FC = () => {
           <Empty description='该用户目前没有任何消息记录' />
         ) : (
           <Table
+            scroll={{ x: 1200 }}
             columns={columns}
             dataSource={messages?.messages ?? []}
             rowKey='id'
@@ -317,7 +340,9 @@ const MessagesPage: React.FC = () => {
         <Form
           form={form}
           layout='vertical'
-          onFinish={(values) => { void handleSendMessage(values); }}
+          onFinish={values => {
+            void handleSendMessage(values);
+          }}
           initialValues={{
             type: 'system',
             priority: 2

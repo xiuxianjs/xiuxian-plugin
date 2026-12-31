@@ -21,7 +21,7 @@ export default function UserCurrencyTab({ users, loading, onRefresh: _onRefresh,
       dataIndex: 'id',
       key: 'id',
       width: 120,
-  render: id => <span style={{ fontFamily: 'monospace' }}>{id}</span>
+      render: id => <span style={{ fontFamily: 'monospace' }}>{id}</span>
     },
     {
       title: '金币余额',
@@ -111,6 +111,7 @@ export default function UserCurrencyTab({ users, loading, onRefresh: _onRefresh,
       </div>
 
       <Table
+        scroll={{ x: 720 }}
         columns={columns}
         dataSource={filteredUsers}
         loading={loading}

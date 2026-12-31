@@ -1,4 +1,4 @@
-import { Drawer, Form, Input, FormInstance } from 'antd';
+import { Button, Drawer, Form, Input, FormInstance } from 'antd';
 import { SaveOutlined } from '@ant-design/icons';
 
 export const TaskConfig = ({
@@ -35,28 +35,10 @@ export const TaskConfig = ({
       width={600}
       open={configDrawerVisible}
       onClose={() => setConfigDrawerVisible(false)}
-      className='custom-drawer'
-      styles={{
-        body: {
-          background: 'linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%)',
-          color: 'white'
-        },
-        header: {
-          background: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)',
-          borderBottom: '1px solid rgba(148, 163, 184, 0.2)'
-        },
-        mask: {
-          backgroundColor: 'rgba(0, 0, 0, 0.6)'
-        }
-      }}
       extra={
-        <button
-          className='px-4 py-2  from-purple-500 to-pink-500  rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-200   flex items-center gap-2'
-          onClick={() => void saveConfig()}
-        >
-          <SaveOutlined />
+        <Button type='primary' icon={<SaveOutlined />} onClick={() => void saveConfig()}>
           保存配置
-        </button>
+        </Button>
       }
     >
       <Form form={configForm} layout='vertical' className='custom-form'>

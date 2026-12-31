@@ -19,9 +19,15 @@ export default function RechargeRecordsTab({ records, loading, config }: Recharg
   const [typeFilter, setTypeFilter] = React.useState<string>('');
 
   const getAmountByTier = (tier: string): number => {
-    if (!config) { return 0; }
-    if (tier === config.monthCardConfig?.SMALL?.name) { return config.monthCardConfig.SMALL.price; }
-    if (tier === config.monthCardConfig?.BIG?.name) { return config.monthCardConfig.BIG.price; }
+    if (!config) {
+      return 0;
+    }
+    if (tier === config.monthCardConfig?.SMALL?.name) {
+      return config.monthCardConfig.SMALL.price;
+    }
+    if (tier === config.monthCardConfig?.BIG?.name) {
+      return config.monthCardConfig.BIG.price;
+    }
     const tierData = config.rechargeTiers?.find((t: any) => t.name === tier);
 
     return tierData?.amount ?? 0;
@@ -118,7 +124,9 @@ export default function RechargeRecordsTab({ records, loading, config }: Recharg
       render: (_, record) => (
         <div>
           {record.is_first_recharge && (
-            <Tag color='gold' icon={<GiftOutlined />}>首充</Tag>
+            <Tag color='gold' icon={<GiftOutlined />}>
+              首充
+            </Tag>
           )}
           {record.first_recharge_bonus > 0 && <div style={{ fontSize: 12 }}>奖励: +{record.first_recharge_bonus}</div>}
         </div>
@@ -130,7 +138,9 @@ export default function RechargeRecordsTab({ records, loading, config }: Recharg
       width: 100,
       render: () => (
         <Space>
-          <Button size='small' icon={<EyeOutlined />}>详情</Button>
+          <Button size='small' icon={<EyeOutlined />}>
+            详情
+          </Button>
         </Space>
       )
     }
@@ -173,6 +183,7 @@ export default function RechargeRecordsTab({ records, loading, config }: Recharg
       </div>
 
       <Table<RechargeRecord>
+        scroll={{ x: 1280 }}
         columns={columns}
         dataSource={filteredRecords}
         loading={loading}
