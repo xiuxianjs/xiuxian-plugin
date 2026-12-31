@@ -12,7 +12,7 @@
 
 [http://localhost:17187/apps/alemonjs-xiuxian/ 🔗](http://localhost:17187/apps/alemonjs-xiuxian/)
 
-默认账号密码 lemonade、123456
+使用 ALemonJS 2.2.0 及以上版本的框架控制台登录。在框架角色管理中为成员分配修仙管理权限。旧版独立账号和令牌不再生效，历史 Redis 记录保留。
 
 > 需配置 serverPort: 17187
 
@@ -54,7 +54,7 @@ alemonjs-xiuxian:
 | [yunzaijs/1.2]🔗 | yunzaijs 版 修仙v1.2   |
 | [version/1.2]🔗  | yunzai-bot 版 修仙v1.2 |
 | [version/1.3]🔗  | yunzai-bot 版 修仙v1.3 |
-| [main]🔗  | alemonjs 版 修仙v1.4 |
+| [main]🔗         | alemonjs 版 修仙v1.4   |
 
 [yunzaijs/1.2]: https://github.com/xiuxianjs/xiuxian-plugin/tree/yunzaijs/1.2
 [version/1.2]: https://github.com/xiuxianjs/xiuxian-plugin/tree/version/1.2
