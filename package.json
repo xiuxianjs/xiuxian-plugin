@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-xiuxian",
-  "version": "0.0.147",
+  "version": "0.0.148",
   "description": "凡人修仙文字游戏",
   "author": "ningmengchongshui",
   "type": "module",
@@ -47,12 +47,13 @@
     "alemonjs": "^2.2.0"
   },
   "dependencies": {
-    "koa-router": "^14.0.0",
     "@alemonjs/db": "^0.0.28",
+    "@resvg/resvg-wasm": "2.6.2",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.13",
     "jsxp": "^1.5.1",
     "koa-bodyparser": "^4.4.1",
+    "koa-router": "^14.0.0",
     "lodash": "^4.18.1",
     "lodash-es": "^4.17.21",
     "md5": "^2.3.0",
@@ -60,8 +61,7 @@
     "node-schedule": "^2.1.1",
     "posthog-node": "^5.7.0",
     "react": "^19.2.5",
-    "sharp": "^0.34.3",
     "svg-captcha": "^1.4.0"
   },
-  "gitHead": "e9cfd305e1f4088b53a1a0b8581c1b9705246ba2"
+  "gitHead": "999804ddfa95207e52896c9a1745b42981421307"
 }
