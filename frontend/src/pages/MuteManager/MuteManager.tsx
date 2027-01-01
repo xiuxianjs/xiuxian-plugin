@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { Button, Modal, Form, Input, Select, message, Popconfirm, Space, Tag, Card, Typography, Statistic, Table, Tabs, List, Empty } from 'antd';
 import { StopOutlined, UnlockOutlined, PlusOutlined, DeleteOutlined, ClockCircleOutlined, FileTextOutlined, CheckCircleOutlined } from '@ant-design/icons';
@@ -211,7 +212,8 @@ const LogsViewer: React.FC<LogsViewerProps> = ({ visible, onCancel }) => {
 const MuteManager: React.FC = () => {
   const [muteList, setMuteList] = useState<MuteRecord[]>([]);
   const [loading, setLoading] = useState(false);
-  const [searchText, setSearchText] = useState('');
+  const playerId = (useLocation().state as { playerId?: string } | null)?.playerId;
+  const [searchText, setSearchText] = useState(playerId ?? '');
   const [current, setCurrent] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [total, setTotal] = useState(0);

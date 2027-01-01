@@ -1,4 +1,4 @@
-import { Modal, Tag, Typography, Descriptions, Card, Row, Col, Divider, Statistic, Space } from 'antd';
+import { Table, Modal, Tag, Typography, Descriptions, Card, Row, Col, Divider, Statistic, Space } from 'antd';
 import { Association } from '@/types/types';
 import { CloseOutlined } from '@ant-design/icons';
 
@@ -28,7 +28,7 @@ const AssociationInfo = ({
         <Space direction='vertical' size='large' style={{ width: '100%' }}>
           {/* 基础信息 */}
           <Card title={<Typography.Text strong>基础信息</Typography.Text>} bordered>
-            <Descriptions column={2} labelStyle={{ width: 120 }}>
+            <Descriptions column={{ xs: 1, sm: 2 }} labelStyle={{ width: 120 }}>
               <Descriptions.Item label='宗门名称'>{selectedAssociation.宗门名称}</Descriptions.Item>
               <Descriptions.Item label='宗门等级'>{selectedAssociation.宗门等级}</Descriptions.Item>
               <Descriptions.Item label='宗主'>{selectedAssociation.宗主}</Descriptions.Item>
@@ -61,6 +61,33 @@ const AssociationInfo = ({
             </Row>
           </Card>
 
+          <Card title='宗门名册'>
+            <Table
+              rowKey='id'
+              size='small'
+              dataSource={(selectedAssociation.所有成员 ?? []).map(id => ({
+                id,
+                role:
+                  selectedAssociation.宗主 === id
+                    ? '宗主'
+                    : selectedAssociation.副宗主?.includes(id)
+                      ? '副宗主'
+                      : selectedAssociation.长老?.includes(id)
+                        ? '长老'
+                        : selectedAssociation.内门弟子?.includes(id)
+                          ? '内门弟子'
+                          : selectedAssociation.外门弟子?.includes(id)
+                            ? '外门弟子'
+                            : '成员'
+              }))}
+              pagination={{ pageSize: 8, hideOnSinglePage: true, showSizeChanger: false }}
+              columns={[
+                { title: '成员 ID', dataIndex: 'id', render: id => <Typography.Text copyable>{id}</Typography.Text> },
+                { title: '身份', dataIndex: 'role', width: 98, render: role => <Tag>{role}</Tag> }
+              ]}
+            />
+          </Card>
+
           {/* 资源信息 */}
           <Card title={<Typography.Text strong>资源信息</Typography.Text>} bordered>
             <Row gutter={[16, 16]}>
@@ -72,7 +99,7 @@ const AssociationInfo = ({
               </Col>
             </Row>
             <Divider style={{ margin: '16px 0' }} />
-            <Descriptions column={2} labelStyle={{ width: 120 }}>
+            <Descriptions column={{ xs: 1, sm: 2 }} labelStyle={{ width: 120 }}>
               <Descriptions.Item label='宗门驻地'>{selectedAssociation.宗门驻地 ?? '无驻地'}</Descriptions.Item>
               <Descriptions.Item label='宗门神兽'>{selectedAssociation.宗门神兽 ?? '无'}</Descriptions.Item>
               <Descriptions.Item label='维护时间'>

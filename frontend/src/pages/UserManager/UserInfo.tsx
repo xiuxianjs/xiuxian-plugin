@@ -1,4 +1,7 @@
-import { Modal, Tag, Typography, Row, Col, Card, Descriptions, Statistic, Alert } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import { usePermissions } from '@/contexts/PermissionContext';
+import { Permission } from '@/types/permissions';
+import { Button, Space, Modal, Tag, Typography, Row, Col, Card, Descriptions, Statistic, Alert } from 'antd';
 import { GameUser } from '@/types/types';
 import { CloseOutlined } from '@ant-design/icons';
 
@@ -19,6 +22,9 @@ const UserInfo = ({
   getLevelName: (levelId: number) => string;
   getLinggenColor: (linggen: unknown) => string;
 }) => {
+  const navigate = useNavigate();
+  const { hasPermission } = usePermissions();
+  const playerId = selectedUser?.id?.toString().trim();
   return (
     <Modal
       title={
@@ -30,7 +36,18 @@ const UserInfo = ({
       }
       open={userDetailVisible}
       onCancel={() => setUserDetailVisible(false)}
-      footer={null}
+      footer={
+        playerId && selectedUser?.数据状态 !== 'corrupted' ? (
+          <Space wrap>
+            {hasPermission(Permission.MESSAGE_MANAGE) && !playerId.includes(',') && (
+              <Button type='primary' onClick={() => void navigate('/messages', { state: { playerId } })}>
+                发站内信
+              </Button>
+            )}
+            {hasPermission(Permission.MUTE_MANAGE) && <Button onClick={() => void navigate('/mute', { state: { playerId } })}>查看禁言</Button>}
+          </Space>
+        ) : null
+      }
       className=''
       closeIcon={<CloseOutlined className='' />}
       width={selectedUser?.数据状态 === 'corrupted' ? 1200 : 800}
@@ -57,7 +74,7 @@ const UserInfo = ({
                 <Typography.Title level={5} style={{ marginBottom: 16 }}>
                   基础信息
                 </Typography.Title>
-                <Descriptions column={2} bordered size='middle'>
+                <Descriptions column={{ xs: 1, sm: 2 }} bordered size='middle'>
                   <Descriptions.Item label='用户ID'>{selectedUser.id}</Descriptions.Item>
                   <Descriptions.Item label='名号'>{selectedUser.名号}</Descriptions.Item>
                   <Descriptions.Item label='性别'>{getSexDisplay(selectedUser.sex)}</Descriptions.Item>

@@ -23,6 +23,29 @@ export const useAppCode = () => {
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
+  useEffect(() => {
+    if (!isMobile || !mobileMenuOpen) return;
+    const trigger = document.getElementById('realm-menu-button');
+    const panel = document.getElementById('realm-menu');
+    panel?.querySelector<HTMLElement>('[aria-current], button')?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+      if (event.key !== 'Tab' || !panel) return;
+      const buttons = panel.querySelectorAll('button');
+      const first = buttons[0],
+        last = buttons[buttons.length - 1];
+      if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      trigger?.focus();
+    };
+  }, [isMobile, mobileMenuOpen]);
+
   const toggleSidebar = () => {
     if (isMobile) {
       setMobileMenuOpen(!mobileMenuOpen);

@@ -11,14 +11,14 @@ createRoot(document.getElementById('root')!).render(
     locale={zhCN}
     theme={{
       token: {
-        colorPrimary: '#8e4b13',
-        colorLink: '#8e4b13',
-        colorText: '#27231e',
-        colorTextSecondary: '#665e51',
-        colorBgLayout: '#f8f8f6',
-        colorBorder: '#e9e7e2',
-        colorBorderSecondary: '#e9e7e2',
-        colorPrimaryBg: '#f8ecde',
+        colorPrimary: '#287c76',
+        colorLink: '#287c76',
+        colorText: '#202a39',
+        colorTextSecondary: '#596779',
+        colorBgLayout: '#f5f7fa',
+        colorBorder: '#e5eaf0',
+        colorBorderSecondary: '#e5eaf0',
+        colorPrimaryBg: '#e0f2ef',
         colorSuccess: '#2c7a4b',
         colorError: '#b23a3a',
         borderRadius: 6,

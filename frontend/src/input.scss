@@ -1,8 +1,8 @@
 @import url('./assets/styles/tailwindcss.scss');
 
 body {
-  background: #f8f8f6;
-  color: #27231e;
+  background: #f5f7fa;
+  color: #202a39;
   font:
     14px/1.55 -apple-system,
     BlinkMacSystemFont,
@@ -11,30 +11,30 @@ body {
 }
 .workbench-nav {
   background: white;
-  border-right: 1px solid #e9e7e2;
+  border-right: 1px solid #e5eaf0;
 }
 .workbench-header {
   background: white;
-  border-bottom: 1px solid #e9e7e2;
+  border-bottom: 1px solid #e5eaf0;
 }
 .workbench-nav nav button {
   border-radius: 8px;
-  color: #665e51;
+  color: #596779;
   &:hover {
-    background: #f6f5f2;
+    background: #f4f7fb;
   }
   &[aria-current] {
-    background: #f8ecde;
-    color: #8e4b13;
+    background: #e0f2ef;
+    color: #287c76;
     font-weight: 600;
   }
 }
 .workbench-header button:focus-visible,
 .workbench-nav button:focus-visible {
-  outline: 2px solid #8e4b13;
+  outline: 2px solid #287c76;
 }
 main :is(.bg-slate-200, .bg-gray-200) {
-  background-color: #f8f8f6;
+  background-color: #f5f7fa;
 }
 
 @media (max-width: 760px) {
@@ -54,5 +54,59 @@ main :is(.bg-slate-200, .bg-gray-200) {
   main .ant-card-head,
   main .ant-card-body {
     padding-inline: 14px;
+  }
+}
+
+.workbench-header {
+  color: white;
+  background: linear-gradient(105deg, #174f50, #508b86);
+  border: 0;
+}
+.workbench-header button:focus-visible {
+  outline-color: white;
+}
+.workbench-nav {
+  background:
+    linear-gradient(#f7fbfa 55%, #f7fbfa99),
+    url('../../src/resources/img/fairyrealm.jpg') center bottom/100% auto no-repeat;
+}
+.workbench-nav nav button {
+  background: transparent;
+}
+.workbench-header h1,
+.workbench-nav > div > div:first-child,
+.realm-summary .ant-typography {
+  font-family: 'Songti SC', 'SimSun', serif;
+  letter-spacing: 2px;
+}
+main .realm-summary.ant-card {
+  background:
+    linear-gradient(90deg, #eff9f6 24%, #eff9f644),
+    url('../../src/resources/img/fairyrealm.jpg') center 54% / cover;
+}
+main .ant-table-wrapper .ant-table-thead > tr > th {
+  background: #edf6f4;
+  color: #285b57;
+}
+main .ant-card {
+  border-color: #e0eae8;
+  box-shadow: none;
+}
+main .ant-statistic-content-value {
+  color: #245c57;
+  font-variant-numeric: tabular-nums;
+}
+main .ant-table-wrapper,
+.ant-modal .ant-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 640px) {
+  main .ant-space {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  main .ant-form {
+    min-width: 0;
   }
 }

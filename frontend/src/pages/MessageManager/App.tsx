@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { Button, Modal, Form, Input, Select, message, Space, Tag, Tooltip, Popconfirm, Row, Col, Card, Statistic, Table, Empty } from 'antd';
 import {
@@ -22,7 +23,8 @@ const MessagesPage: React.FC = () => {
   const [messages, setMessages] = useState<MessageListResponse | null>(null);
   const [stats, setStats] = useState<MessageStats | null>(null);
   const [loading, setLoading] = useState(false);
-  const [modalVisible, setModalVisible] = useState(false);
+  const playerId = (useLocation().state as { playerId?: string } | null)?.playerId;
+  const [modalVisible, setModalVisible] = useState(Boolean(playerId));
   const [form] = Form.useForm();
   const [currentUserId, setCurrentUserId] = useState('');
   const [pagination, setPagination] = useState({
@@ -341,9 +343,24 @@ const MessagesPage: React.FC = () => {
           form={form}
           layout='vertical'
           onFinish={values => {
-            void handleSendMessage(values);
+            const receivers = String(values.receivers ?? '')
+              .split(',')
+              .map(id => id.trim())
+              .filter(Boolean);
+            if (!receivers.length) {
+              Modal.confirm({
+                title: '确认发送给全服玩家？',
+                content: '未填写接收者 ID，所有玩家都会收到这封站内信。',
+                okText: '全服发送',
+                cancelText: '返回编辑',
+                onOk: () => handleSendMessage({ ...values, receivers: '' })
+              });
+              return;
+            }
+            void handleSendMessage({ ...values, receivers: receivers.join(',') });
           }}
           initialValues={{
+            receivers: playerId,
             type: 'system',
             priority: 2
           }}

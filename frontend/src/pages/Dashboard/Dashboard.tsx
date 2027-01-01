@@ -75,6 +75,7 @@ export default function Dashboard() {
   return (
     <Space direction='vertical' size='large' className='bg-slate-200 p-4' style={{ width: '100%' }}>
       <Card
+        className='realm-summary'
         title={
           <Space align='center'>
             <TrophyOutlined />

@@ -21,6 +21,8 @@ function AppContent() {
 
       {/* 侧边栏 */}
       <div
+        id='realm-menu'
+        aria-hidden={isMobile && !mobileMenuOpen}
         className={classNames('fixed left-0 top-0 h-full z-50 transition-all duration-300 workbench-nav', {
           // 桌面端
           'w-16': !isMobile && sidebarCollapsed,
@@ -39,8 +41,8 @@ function AppContent() {
             </div>
             {(!sidebarCollapsed || isMobile) && (
               <div className='ml-3 min-w-0'>
-                <div className='truncate'>修仙MIS</div>
-                <div className='text-xs'>管理系统</div>
+                <div className='truncate'>修仙</div>
+                <div className='text-xs'>运营管理</div>
               </div>
             )}
           </div>
@@ -50,6 +52,7 @@ function AppContent() {
             {visibleMenuItems.map(item => (
               <button
                 key={item.path}
+                tabIndex={isMobile && !mobileMenuOpen ? -1 : 0}
                 aria-label={item.label}
                 title={sidebarCollapsed ? item.label : undefined}
                 aria-current={pathname === item.path ? 'page' : undefined}
@@ -93,7 +96,14 @@ function AppContent() {
         >
           <div className='h-full flex items-center justify-between px-4 sm:px-6'>
             <div className='flex items-center space-x-4'>
-              <button onClick={toggleSidebar} aria-label='切换导航栏' className='p-2'>
+              <button
+                id='realm-menu-button'
+                aria-controls='realm-menu'
+                aria-expanded={isMobile ? mobileMenuOpen : !sidebarCollapsed}
+                onClick={toggleSidebar}
+                aria-label='切换导航栏'
+                className='p-2'
+              >
                 <svg className='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
                 </svg>
