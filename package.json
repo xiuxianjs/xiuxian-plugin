@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-xiuxian",
-  "version": "0.0.146",
+  "version": "0.0.147",
   "description": "凡人修仙文字游戏",
   "author": "ningmengchongshui",
   "type": "module",
@@ -63,5 +63,5 @@
     "sharp": "^0.34.3",
     "svg-captcha": "^1.4.0"
   },
-  "gitHead": "b51687b6f76c46ec5bb032f931356c22f5256542"
+  "gitHead": "e9cfd305e1f4088b53a1a0b8581c1b9705246ba2"
 }
